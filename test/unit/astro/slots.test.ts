@@ -27,3 +27,13 @@ test("a registered component passes slot content to a child component across the
 	expect(slotted?.textContent).toBe("slotted from parent");
 	expect(el?.outerHTML).toMatchSnapshot();
 });
+
+test("Astro.slots.render returns a string that Astro escapes, matching a build", async () => {
+	const el = await window.cc_components?.["astro-slot-render"]({});
+	const box = el?.querySelector(".slot-render");
+
+	expect(box?.querySelector(".slotted")).toBeNull();
+	expect(box?.textContent?.trim()).toBe(
+		'<p class="slotted">slotted from parent</p>',
+	);
+});

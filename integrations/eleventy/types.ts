@@ -58,13 +58,24 @@ export type EleventyEventName =
 	| "eleventy.before"
 	| "eleventy.after"
 	| "eleventy.beforeWatch"
-	| "eleventy.beforeConfig";
+	| "eleventy.beforeConfig"
+	| "eleventy.directories";
 
 export interface EleventyConfig {
 	addLiquidTag: (name: string, factory: LiquidTagFactory) => void;
-	on: (
+	addTransform: (
+		name: string,
+		callback: (
+			this: { inputPath?: string; outputPath?: string },
+			content: string,
+		) => string,
+	) => void;
+	on(
+		event: "eleventy.directories",
+		handler: (directories: EleventyDirectories) => void,
+	): void;
+	on(
 		event: EleventyEventName,
 		handler: (payload: EleventyEventPayload) => Promise<void> | void,
-	) => void;
-	dir: EleventyDirectories;
+	): void;
 }

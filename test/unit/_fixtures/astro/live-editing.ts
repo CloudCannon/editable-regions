@@ -16,6 +16,7 @@ import ReactCounter from "./src/components/react-counter.astro";
 import ReactSlotted from "./src/components/react-slotted.astro";
 import ReactStatic from "./src/components/react-static.astro";
 import SlotParent from "./src/components/slot-parent.astro";
+import SlotRenderParent from "./src/components/slot-render-parent.astro";
 import Static from "./src/components/static.astro";
 import SvelteCounter from "./src/components/svelte-counter.astro";
 import SvelteSlotted from "./src/components/svelte-slotted.astro";
@@ -33,6 +34,7 @@ registerAstroComponent("astro-static", Static);
 registerAstroComponent("astro-props", WithProps);
 registerAstroComponent("astro-slot", WithSlot);
 registerAstroComponent("astro-slot-parent", SlotParent);
+registerAstroComponent("astro-slot-render", SlotRenderParent);
 registerAstroComponent("astro-collection", CollectionList);
 registerAstroComponent("astro-env", EnvDisplay);
 registerAstroComponent("astro-assets-image", AssetsImage);
@@ -53,3 +55,13 @@ registerAstroComponent("astro-react-slotted", ReactSlotted);
 registerAstroComponent("astro-svelte-static", SvelteStatic);
 registerAstroComponent("astro-svelte-counter", SvelteCounter);
 registerAstroComponent("astro-svelte-slotted", SvelteSlotted);
+
+declare const ENV_CLIENT: boolean;
+declare const __EDITABLE_REGIONS_ASTRO_COLLECTIONS_MODE__: string;
+
+(globalThis as any).__envClient =
+	typeof ENV_CLIENT === "undefined" ? "undefined" : ENV_CLIENT;
+(globalThis as any).__collectionsMode =
+	typeof __EDITABLE_REGIONS_ASTRO_COLLECTIONS_MODE__ === "undefined"
+		? "undefined"
+		: __EDITABLE_REGIONS_ASTRO_COLLECTIONS_MODE__;
