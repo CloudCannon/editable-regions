@@ -9,6 +9,6 @@
 	},
 	"dependencies": {
 		"@cloudcannon/editable-regions": "file:../../../..",
-		"astro": "2.0.0"
+		"astro": "7.4.13"
 	}
 }
