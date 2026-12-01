@@ -5,8 +5,8 @@
 	"type": "module",
 	"description": "Svelte 3 fixture for the plain Svelte integration unit tests.",
 	"scripts": {
-		"build": "tsc --noEmit && vite build",
-		"typecheck": "tsc --noEmit"
+		"build": "tsc --noEmit && svelte-check --threshold error && vite build",
+		"typecheck": "tsc --noEmit && svelte-check --threshold error"
 	},
 	"dependencies": {
 		"@cloudcannon/editable-regions": "file:../../../..",
@@ -14,6 +14,7 @@
 	},
 	"devDependencies": {
 		"@sveltejs/vite-plugin-svelte": "1.4.0",
+		"svelte-check": "2.10.3",
 		"typescript": "^5.9.3",
 		"vite": "3.2.11"
 	}

@@ -1,0 +1,5 @@
+---
+const html = await Astro.slots.render("default");
+---
+
+<div class="set-html"><Fragment set:html={html} /></div>

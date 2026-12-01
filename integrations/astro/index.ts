@@ -23,14 +23,15 @@ async function renderSlot(
 ): Promise<any> {
 	const renderSlotToString = astroRuntime.renderSlotToString;
 	if (typeof renderSlotToString === "function") {
-		return renderSlotToString(result, slotted, fallback);
+		const output = await renderSlotToString(result, slotted, fallback);
+		return output == null ? output : String(output);
 	}
 
 	const renderSlotFallback = astroRuntime.renderSlot;
-	if (typeof renderSlotFallback !== "function") return "";
+	if (typeof renderSlotFallback !== "function") return;
 
 	const output = await renderSlotFallback(result, slotted, fallback);
-	return output ?? "";
+	return output == null ? output : String(output);
 }
 
 type FrameworkRenderer = {
@@ -167,6 +168,7 @@ export const registerAstroComponent = (
 						return Boolean(componentSlots[name]);
 					},
 					render: (name: string) => {
+						if (!componentSlots?.[name]) return;
 						return renderSlot(SSRResult, componentSlots[name]);
 					},
 				};

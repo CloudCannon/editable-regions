@@ -63,6 +63,13 @@ export type EleventyEventName =
 
 export interface EleventyConfig {
 	addLiquidTag: (name: string, factory: LiquidTagFactory) => void;
+	addTransform: (
+		name: string,
+		callback: (
+			this: { inputPath?: string; outputPath?: string },
+			content: string,
+		) => string,
+	) => void;
 	on(
 		event: "eleventy.directories",
 		handler: (directories: EleventyDirectories) => void,

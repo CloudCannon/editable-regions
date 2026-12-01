@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.23
 
 - Added explicit version ranges for integration peer dependencies
 - Added support for Astro versions newer than 2.0

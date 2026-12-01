@@ -9,6 +9,7 @@ import type {
 	EleventyConfig,
 	EleventyDirectories,
 	EleventyEventPayload,
+	EleventyResult,
 	LiquidOptions,
 	NormalizedPluginOptions,
 	PluginOptions,
@@ -49,6 +50,25 @@ export default function editableRegionsPlugin(
 		eventDirectories = directories;
 	});
 
+	// Eleventy 1.x has no `results` in `eleventy.after`, so record every page
+	// written by the build and derive the page map from its output path.
+	let writtenPages: EleventyResult[] = [];
+	eleventyConfig.on("eleventy.before", () => {
+		writtenPages = [];
+	});
+	eleventyConfig.addTransform(
+		"editable-regions-page-map",
+		function (this: { inputPath?: string; outputPath?: string }, content) {
+			if (this.inputPath && this.outputPath) {
+				writtenPages.push({
+					inputPath: this.inputPath,
+					outputPath: this.outputPath,
+				});
+			}
+			return content;
+		},
+	);
+
 	eleventyConfig.on(
 		"eleventy.after",
 		async ({ directories, results }: EleventyEventPayload) => {
@@ -68,7 +88,7 @@ export default function editableRegionsPlugin(
 				options,
 				dirs,
 				normalizedExtensions,
-				results,
+				results ?? writtenPages,
 			);
 
 			// esbuild only matches the final extension, so .bookshop.liquid -> .liquid
@@ -255,7 +275,7 @@ async function generateLiveEditingSource(
 			source += `\nregisterPkg(${JSON.stringify(pkg)});\n`;
 		}
 
-		const pageMap = buildPageMap(results);
+		const pageMap = buildPageMap(results, directories.output);
 		if (Object.keys(pageMap).length > 0) {
 			source += `\nregisterPageMap(${JSON.stringify(pageMap)});\n`;
 		}
@@ -364,8 +384,24 @@ function readEleventyVersion(): string {
 	}
 }
 
+function outputPathToUrl(
+	outputPath: string | undefined,
+	outputDir: string,
+): string | undefined {
+	if (!outputPath) return undefined;
+
+	const relative = path
+		.relative(path.resolve(outputDir), path.resolve(outputPath))
+		.split(path.sep)
+		.join("/");
+	if (!relative || relative.startsWith("../")) return undefined;
+
+	return `/${relative}`.replace(/index\.html$/, "");
+}
+
 function buildPageMap(
 	results: EleventyEventPayload["results"],
+	outputDir: string,
 ): Record<string, { url?: string; outputPath?: string }> {
 	if (!Array.isArray(results)) return {};
 
@@ -377,10 +413,14 @@ function buildPageMap(
 		const key = entry.inputPath.replace(/^\.\//, "").replace(/^\/+/, "");
 		if (!key || key in map) continue;
 
+		const outputPath =
+			typeof entry.outputPath === "string" ? entry.outputPath : undefined;
 		map[key] = {
-			url: typeof entry.url === "string" ? entry.url : undefined,
-			outputPath:
-				typeof entry.outputPath === "string" ? entry.outputPath : undefined,
+			url:
+				typeof entry.url === "string"
+					? entry.url
+					: outputPathToUrl(outputPath, outputDir),
+			outputPath,
 		};
 	}
 

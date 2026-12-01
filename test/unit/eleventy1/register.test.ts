@@ -19,3 +19,9 @@ test("Eleventy 1.x replays the CommonJS config and renders a component", async (
 
 	expect(el?.querySelector(".card h3")?.textContent).toBe("ELEVENTY 1");
 });
+
+test("Eleventy 1.x builds a page map from written pages", async () => {
+	const el = await window.cc_components?.url({});
+
+	expect(el?.querySelector(".mapped-url")?.textContent).toBe("/hello/");
+});

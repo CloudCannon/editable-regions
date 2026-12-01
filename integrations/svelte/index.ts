@@ -7,7 +7,7 @@ import EditableRegionsComponent from "./EditableRegions.svelte";
 export type EditableRegionsProps = { tag?: string } & Record<string, any>;
 
 export const EditableRegions =
-	EditableRegionsComponent as unknown as svelte.SvelteComponentTyped<EditableRegionsProps>;
+	EditableRegionsComponent as unknown as typeof svelte.SvelteComponentTyped<EditableRegionsProps>;
 
 type Mount = (
 	component: any,

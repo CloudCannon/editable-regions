@@ -11,15 +11,25 @@ test("renders an Astro 2 component", async () => {
 	expect(el?.querySelector(".greeting")?.textContent).toBe("Hello Astro 2");
 });
 
-test("renders Astro 2 slots without escaping them", async () => {
+test("renders Astro 2 slots as escaped text, matching a build", async () => {
 	const el = await window.cc_components?.["astro2-slot"]({});
-	const inner = el?.querySelector(".wrapper .inner");
+	const wrapper = el?.querySelector(".wrapper");
 
-	expect(inner?.textContent).toBe("slot content");
-	expect(inner?.tagName).toBe("P");
+	expect(wrapper?.querySelector(".inner")).toBeNull();
+	expect(wrapper?.textContent?.trim()).toBe(
+		'<p class="inner">slot content</p>',
+	);
 });
 
 test("defines ENV_CLIENT and the legacy collections mode", () => {
 	expect((window as any).__envClient).toBe(true);
 	expect((window as any).__collectionsMode).toBe("legacy");
+});
+
+test("set:html still renders slots as HTML on Astro 2", async () => {
+	const el = await window.cc_components?.["astro2-set-html"]({});
+
+	expect(el?.querySelector(".set-html .inner")?.textContent).toBe(
+		"slot content",
+	);
 });
