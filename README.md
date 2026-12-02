@@ -97,10 +97,11 @@ Load that script from your layout:
 </script>
 ```
 
-If your Astro components contain React, Svelte, or Vue components, add the matching side-effect renderer import to the same registration file:
+If your Astro components contain React, Preact, Svelte, or Vue components, add the matching side-effect renderer import to the same registration file:
 
 ```js
 import "@cloudcannon/editable-regions/astro-react-renderer";
+import "@cloudcannon/editable-regions/astro-preact-renderer";
 import "@cloudcannon/editable-regions/astro-svelte-renderer";
 import "@cloudcannon/editable-regions/astro-vue-renderer";
 ```

@@ -14,6 +14,10 @@ const reactTransitionalTypeof = Symbol.for("react.transitional.element");
 addFrameworkRenderer({
 	name: "@astrojs/react",
 	clientEntrypoint: "@astrojs/react/client.js",
+	// Custom renderers default to priority 0 so they get a chance to claim their
+	// components before React's executing check. React still runs before Vue and
+	// Preact, whose checks are broader.
+	priority: 1,
 	ssr: {
 		check: async (Component, props, children) => {
 			if (typeof Component === "object") {

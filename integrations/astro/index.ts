@@ -34,9 +34,15 @@ async function renderSlot(
 	return output == null ? output : String(output);
 }
 
-type FrameworkRenderer = {
+export type FrameworkRenderer = {
 	name: string;
 	clientEntrypoint?: string;
+	/**
+	 * Renderers with a lower priority are checked first. Defaults to 0.
+	 * Use this to ensure a more specific renderer claims components before a
+	 * permissive one.
+	 */
+	priority?: number;
 	ssr: {
 		check: (
 			Component: any,
@@ -76,6 +82,7 @@ const renderers: FrameworkRenderer[] = [
 
 export const addFrameworkRenderer = (renderer: FrameworkRenderer): void => {
 	renderers.push(renderer);
+	renderers.sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0));
 };
 
 export const queueForClientSideRender = (

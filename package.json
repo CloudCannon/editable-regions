@@ -32,7 +32,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:update-snapshots": "vitest run -u",
-    "test:build-fixtures": "npm run build && npm run test:build-astro-fixture && npm run test:build-astro7-fixture && npm run test:build-astro2-fixture && npm run test:build-svelte4-fixture && npm run test:build-svelte3-fixture && npm run test:build-astro-svelte4-fixture && npm run test:build-vue2-fixture && npm run test:build-eleventy-fixture && npm run test:build-eleventy1-fixture && npm run test:build-eleventy2-fixture && npm run test:build-eleventy-plugin-config && npm run test:build-hugo-fixture && npm run test:build-hugo-custom-dirs && npm run test:build-hugo-config-options && npm run test:build-hugo-templates-overrides",
+    "test:build-fixtures": "npm run build && npm run test:build-astro-fixture && npm run test:build-astro7-fixture && npm run test:build-astro2-fixture && npm run test:build-svelte4-fixture && npm run test:build-svelte3-fixture && npm run test:build-astro-svelte4-fixture && npm run test:build-vue2-fixture && npm run test:build-preact10-fixture && npm run test:build-eleventy-fixture && npm run test:build-eleventy1-fixture && npm run test:build-eleventy2-fixture && npm run test:build-eleventy-plugin-config && npm run test:build-hugo-fixture && npm run test:build-hugo-custom-dirs && npm run test:build-hugo-config-options && npm run test:build-hugo-templates-overrides",
     "test:build-hugo-custom-dirs": "npm --prefix test/unit/_fixtures/hugo-custom-dirs run build",
     "test:build-hugo-config-options": "npm --prefix test/unit/_fixtures/hugo-config-options run build",
     "test:build-hugo-templates-overrides": "npm --prefix test/unit/_fixtures/hugo-templates-overrides run build",
@@ -44,6 +44,7 @@
     "test:build-svelte4-fixture": "npm --prefix test/unit/_fixtures/svelte4 install --silent && npm --prefix test/unit/_fixtures/svelte4 run build",
     "test:build-svelte3-fixture": "npm --prefix test/unit/_fixtures/svelte3 install --silent && npm --prefix test/unit/_fixtures/svelte3 run build",
     "test:build-vue2-fixture": "npm --prefix test/unit/_fixtures/vue2 install --silent && npm --prefix test/unit/_fixtures/vue2 run build",
+    "test:build-preact10-fixture": "npm --prefix test/unit/_fixtures/preact10 install --silent && npm --prefix test/unit/_fixtures/preact10 run build",
     "test:build-eleventy-fixture": "npm --prefix test/unit/_fixtures/eleventy install --silent && npm --prefix test/unit/_fixtures/eleventy run build",
     "test:build-eleventy1-fixture": "npm --prefix test/unit/_fixtures/eleventy1 install --silent && npm --prefix test/unit/_fixtures/eleventy1 run build",
     "test:build-eleventy2-fixture": "npm --prefix test/unit/_fixtures/eleventy2 install --silent && npm --prefix test/unit/_fixtures/eleventy2 run build",
@@ -59,6 +60,10 @@
     "./astro": {
       "types": "./dist/integrations/astro/index.d.ts",
       "default": "./dist/integrations/astro/index.js"
+    },
+    "./astro-preact-renderer": {
+      "types": "./dist/integrations/astro/preact-renderer.d.ts",
+      "default": "./dist/integrations/astro/preact-renderer.js"
     },
     "./astro-react-renderer": {
       "types": "./dist/integrations/astro/react-renderer.d.ts",
@@ -117,6 +122,7 @@
     }
   },
   "devDependencies": {
+    "@astrojs/preact": "6.1.6",
     "@astrojs/react": "7.1.9",
     "@astrojs/svelte": "9.1.6",
     "@astrojs/vue": "7.1.6",
@@ -133,6 +139,7 @@
     "happy-dom": "21.0.4",
     "js-beautify": "2.0.3",
     "liquidjs": "10.30.1",
+    "preact": "11.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "slugify": "1.6.9",
@@ -149,12 +156,14 @@
   },
   "peerDependencies": {
     "@11ty/eleventy": ">=1.0.0",
+    "@astrojs/preact": "*",
     "@astrojs/react": "*",
     "@sindresorhus/slugify": "*",
     "astro": ">=2.0.0",
     "github-slugger": "*",
     "js-beautify": "*",
     "liquidjs": "*",
+    "preact": ">=10.6.5",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "slugify": "*",
@@ -163,6 +172,9 @@
   },
   "peerDependenciesMeta": {
     "@11ty/eleventy": {
+      "optional": true
+    },
+    "@astrojs/preact": {
       "optional": true
     },
     "@astrojs/react": {
@@ -181,6 +193,9 @@
       "optional": true
     },
     "liquidjs": {
+      "optional": true
+    },
+    "preact": {
       "optional": true
     },
     "react": {

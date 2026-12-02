@@ -151,6 +151,9 @@ function renderSvelte4ToStaticMarkup(
 addFrameworkRenderer({
 	name: "@astrojs/svelte",
 	clientEntrypoint: "@astrojs/svelte/client.js",
+	// Svelte's components must be claimed before permissive renderers such as
+	// Preact, whose check executes components and can corrupt Svelte's runtime.
+	priority: -1,
 	ssr: {
 		check: (Component) => {
 			if (typeof Component === "function") {

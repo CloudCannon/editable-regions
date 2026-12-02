@@ -7,6 +7,9 @@ import { addFrameworkRenderer, queueForClientSideRender } from "./index.js";
 addFrameworkRenderer({
 	name: "@astrojs/vue",
 	clientEntrypoint: "@astrojs/vue/client.js",
+	// Vue's object-shaped check also matches React forwardRef objects, so run it
+	// after React's more specific check.
+	priority: 2,
 	ssr: {
 		check: (Component) => {
 			return (
