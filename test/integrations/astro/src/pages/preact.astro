@@ -1,0 +1,56 @@
+---
+import PreactCounter from "../components/preact-counter.jsx";
+import PreactStatic from "../components/preact-static.jsx";
+import PreactTest from "../components/preact-test.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preact Integration Test</title>
+    <script>
+      import("../../live-editing");
+    </script>
+  </head>
+  <body>
+    <h1>Preact Integration Tests</h1>
+
+    <section>
+      <h2>Top-level Preact — static (no directive)</h2>
+      <PreactStatic title="Top-level static" />
+    </section>
+
+    <section>
+      <h2>Top-level Preact — client:load</h2>
+      <PreactCounter label="Top-level client:load" client:load />
+    </section>
+
+    <section>
+      <h2>Top-level Preact — client:idle</h2>
+      <PreactCounter label="Top-level client:idle" client:idle />
+    </section>
+
+    <section>
+      <h2>Top-level Preact — client:visible</h2>
+      <PreactCounter label="Top-level client:visible" client:visible />
+    </section>
+
+    <section>
+      <h2>Preact inside Astro component</h2>
+      <div data-editable="component" data-component="preact-test">
+        <PreactTest />
+      </div>
+    </section>
+
+    <section>
+      <h2>Editable Preact components</h2>
+      <div data-editable="component" data-component="preact-counter">
+        <PreactCounter label="Editable counter" client:load />
+      </div>
+      <div data-editable="component" data-component="preact-static">
+        <PreactStatic title="Editable static" />
+      </div>
+    </section>
+  </body>
+</html>

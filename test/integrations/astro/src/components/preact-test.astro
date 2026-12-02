@@ -1,0 +1,11 @@
+---
+import PreactCounter from "./preact-counter.jsx";
+import PreactStatic from "./preact-static.jsx";
+
+const word = Astro.props?.word ?? "🫈";
+---
+
+<PreactStatic title={`Static inside Astro - ${word}`} />
+<PreactCounter label={`client:load inside Astro - ${word}`} client:load />
+<PreactCounter label={`client:idle inside Astro - ${word}`} client:idle />
+<PreactCounter label={`client:visible inside Astro - ${word}`} client:visible />

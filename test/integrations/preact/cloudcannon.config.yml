@@ -1,0 +1,19 @@
+name: Preact editable regions harness
+
+source: .
+
+paths:
+  static: public
+  uploads: public/uploads
+
+collections_config:
+  pages:
+    path: .
+    glob:
+      - "*.html"
+    url: "/[full_slug]/"
+    icon: wysiwyg
+    disable_add: true
+    disable_add_folder: true
+    _enabled_editors:
+      - visual
