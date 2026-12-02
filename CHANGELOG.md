@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.24
+
+- Added support for Preact sites
+- Added support for Preact components in Astro sites
+
 ## 0.0.23
 
 - Added explicit version ranges for integration peer dependencies
