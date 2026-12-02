@@ -81,6 +81,10 @@
       "types": "./dist/integrations/astro/astro-integration.d.ts",
       "default": "./dist/integrations/astro/astro-integration.js"
     },
+    "./preact": {
+      "types": "./dist/integrations/preact.d.ts",
+      "default": "./dist/integrations/preact.js"
+    },
     "./react": {
       "types": "./dist/integrations/react.d.ts",
       "default": "./dist/integrations/react.js"

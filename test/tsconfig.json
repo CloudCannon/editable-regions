@@ -5,6 +5,7 @@
 	},
 	"include": [
 		"unit/**/*.ts",
+		"unit/**/*.tsx",
 		"../vitest.config.ts",
 		"../types/**/*.d.ts",
 		"../integrations/hugo/browser/index.ts"
