@@ -1,12 +1,13 @@
 # Astro integration
 
-The Astro integration lets you live edit Astro components, including components that nest React, Svelte, or Vue components. Requires Astro 2 or newer.
+The Astro integration lets you live edit Astro components, including components that nest React, Preact, Svelte, or Vue components. Requires Astro 2 or newer.
 
 ## Table of contents
 
 - [Adding the plugin to your config](#adding-the-plugin-to-your-config)
 - [Registering components](#registering-components)
 - [Framework renderers](#framework-renderers)
+  - [Custom framework renderers](#custom-framework-renderers)
 - [Collections with `astro:content`](#collections-with-astrocontent)
 - [Images with `astro:assets`](#images-with-astroassets)
 - [Env vars with `astro:env`](#env-vars-with-astroenv)
@@ -69,15 +70,16 @@ Then mark up your templates:
 
 ## Framework renderers
 
-If your Astro components contain React, Svelte, or Vue components, import the matching side-effect renderer in the registration script:
+If your Astro components contain React, Preact, Svelte, or Vue components, import the matching side-effect renderer in the registration script:
 
 ```js
 import "@cloudcannon/editable-regions/astro-react-renderer";
+import "@cloudcannon/editable-regions/astro-preact-renderer";
 import "@cloudcannon/editable-regions/astro-svelte-renderer";
 import "@cloudcannon/editable-regions/astro-vue-renderer";
 ```
 
-To use a React, Svelte, or Vue component as a top-level editable component register it with that framework's own integration instead:
+To use a React, Preact, Svelte, or Vue component as a top-level editable component register it with that framework's own integration instead:
 
 ```js
 import { registerReactComponent } from "@cloudcannon/editable-regions/react";
@@ -86,7 +88,72 @@ import CTA from "../components/CTA.jsx";
 registerReactComponent("cta", CTA);
 ```
 
-The framework renderers and the framework integrations can be used together; see [React](../README.md#react), [Svelte](../README.md#svelte), and [Vue](../README.md#vue) for their setup.
+The framework renderers and the framework integrations can be used together; see [React](../README.md#react), [Preact](../README.md#preact), [Svelte](../README.md#svelte), and [Vue](../README.md#vue) for their setup.
+
+### Custom framework renderers
+
+If you use a framework without a built-in renderer, you can add one with `addFrameworkRenderer` from `@cloudcannon/editable-regions/astro`. A renderer is a side-effect module: import it before you register any components.
+
+```js
+// src/scripts/my-framework-renderer.js
+import {
+  addFrameworkRenderer,
+  queueForClientSideRender,
+} from "@cloudcannon/editable-regions/astro";
+
+addFrameworkRenderer({
+  // Must match the renderer name used by the framework's Astro integration.
+  name: "@astrojs/my-framework",
+  clientEntrypoint: "@astrojs/my-framework/client.js",
+  ssr: {
+    // Return true when this component belongs to your framework.
+    check: (Component) => typeof Component === "function" && Component.isMyFramework,
+    renderToStaticMarkup: async (Component, props, slots, metadata) => {
+      if (metadata?.hydrate) {
+        // Render in the browser so client directives stay interactive.
+        const id = queueForClientSideRender((node) => {
+          mountMyFramework(Component, props, node);
+        });
+        return { html: `<div data-editable-region-csr-id="${id}"></div>` };
+      }
+
+      return { html: await renderMyFrameworkToString(Component, props, slots) };
+    },
+  },
+});
+```
+
+`check` and `renderToStaticMarkup` receive the component, its props, a `slots` record of pre-rendered HTML, and Astro's component metadata. `priority` is optional and defaults to `0`; lower values are checked first. Custom renderers at the default priority run before the built-in React, Vue, and Preact renderers, so their broader checks do not claim another framework's components. Import the renderer module before registering components:
+
+```js
+import "./my-framework-renderer.js";
+import { registerAstroComponent } from "@cloudcannon/editable-regions/astro";
+```
+
+Most frameworks' Astro integrations expose a server renderer with the same interface. When one exists, you can delegate to it instead of implementing rendering yourself:
+
+```js
+import myFrameworkRenderer from "@astrojs/my-framework/server.js";
+
+addFrameworkRenderer({
+  name: "@astrojs/my-framework",
+  clientEntrypoint: "@astrojs/my-framework/client.js",
+  ssr: {
+    check: function (Component, props, slots, metadata) {
+      return myFrameworkRenderer.check.call(this, Component, props, slots, metadata);
+    },
+    renderToStaticMarkup: function (Component, props, slots, metadata) {
+      return myFrameworkRenderer.renderToStaticMarkup.call(
+        this,
+        Component,
+        props,
+        slots,
+        metadata,
+      );
+    },
+  },
+});
+```
 
 ## Collections with `astro:content`
 

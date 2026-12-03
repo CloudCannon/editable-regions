@@ -14,6 +14,7 @@ Editable Regions let you mark up any HTML output with attributes (or web compone
   - [Eleventy](#eleventy)
   - [Hugo](#hugo)
   - [React](#react)
+  - [Preact](#preact)
   - [Svelte](#svelte)
   - [Vue](#vue)
   - [Next.js](#nextjs)
@@ -97,10 +98,11 @@ Load that script from your layout:
 </script>
 ```
 
-If your Astro components contain React, Svelte, or Vue components, add the matching side-effect renderer import to the same registration file:
+If your Astro components contain React, Preact, Svelte, or Vue components, add the matching side-effect renderer import to the same registration file:
 
 ```js
 import "@cloudcannon/editable-regions/astro-react-renderer";
+import "@cloudcannon/editable-regions/astro-preact-renderer";
 import "@cloudcannon/editable-regions/astro-svelte-renderer";
 import "@cloudcannon/editable-regions/astro-vue-renderer";
 ```
@@ -208,6 +210,26 @@ import { registerReactComponent } from "@cloudcannon/editable-regions/react";
 import CTA from "./components/CTA.jsx";
 
 registerReactComponent("cta", CTA);
+```
+
+Then mark up your templates:
+
+```jsx
+<editable-component data-component="cta" data-prop="cta">
+  <CTA {...props.cta} />
+</editable-component>
+```
+
+### Preact
+
+Requires Preact 10.6.5 or newer. For a standalone Preact SPA, register your components from your client entry point:
+
+```js
+// src/index.js
+import { registerPreactComponent } from "@cloudcannon/editable-regions/preact";
+import CTA from "./components/CTA.jsx";
+
+registerPreactComponent("cta", CTA);
 ```
 
 Then mark up your templates:

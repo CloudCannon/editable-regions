@@ -1,6 +1,9 @@
+// Deliberately adversarial order: renderer priorities, not import order, must
+// ensure each framework claims its own components.
+import "@cloudcannon/editable-regions/astro-preact-renderer";
+import "@cloudcannon/editable-regions/astro-vue-renderer";
 import "@cloudcannon/editable-regions/astro-react-renderer";
 import "@cloudcannon/editable-regions/astro-svelte-renderer";
-import "@cloudcannon/editable-regions/astro-vue-renderer";
 
 import { registerAstroComponent } from "@cloudcannon/editable-regions/astro";
 
@@ -12,7 +15,12 @@ import CollectionList from "./src/components/collection-list.astro";
 import EnvDisplay from "./src/components/env-display.astro";
 import I18nTest from "./src/components/i18n-test.astro";
 import MiddlewareTest from "./src/components/middleware-test.astro";
+import PreactCounter from "./src/components/preact-counter.astro";
+import PreactNestedSlots from "./src/components/preact-nested-slots.astro";
+import PreactSlotted from "./src/components/preact-slotted.astro";
+import PreactStatic from "./src/components/preact-static.astro";
 import ReactCounter from "./src/components/react-counter.astro";
+import ReactForwardRef from "./src/components/react-forward-ref.astro";
 import ReactSlotted from "./src/components/react-slotted.astro";
 import ReactStatic from "./src/components/react-static.astro";
 import SlotParent from "./src/components/slot-parent.astro";
@@ -49,8 +57,13 @@ registerAstroComponent("astro-vue-counter", VueCounter);
 registerAstroComponent("astro-vue-counter-idle", VueCounterIdle);
 registerAstroComponent("astro-vue-counter-visible", VueCounterVisible);
 registerAstroComponent("astro-vue-slotted", VueSlotted);
+registerAstroComponent("astro-preact-static", PreactStatic);
+registerAstroComponent("astro-preact-counter", PreactCounter);
+registerAstroComponent("astro-preact-slotted", PreactSlotted);
+registerAstroComponent("astro-preact-nested-slots", PreactNestedSlots);
 registerAstroComponent("astro-react-static", ReactStatic);
 registerAstroComponent("astro-react-counter", ReactCounter);
+registerAstroComponent("astro-react-forward-ref", ReactForwardRef);
 registerAstroComponent("astro-react-slotted", ReactSlotted);
 registerAstroComponent("astro-svelte-static", SvelteStatic);
 registerAstroComponent("astro-svelte-counter", SvelteCounter);

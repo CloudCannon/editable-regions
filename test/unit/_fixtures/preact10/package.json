@@ -1,0 +1,19 @@
+{
+	"name": "preact10-unit-fixture",
+	"type": "module",
+	"version": "0.0.1",
+	"private": true,
+	"description": "Preact 10 fixture for the Preact integration.",
+	"scripts": {
+		"build": "tsc --noEmit && vite build",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@cloudcannon/editable-regions": "file:../../../..",
+		"preact": "10.29.8"
+	},
+	"devDependencies": {
+		"typescript": "^5.9.3",
+		"vite": "5.4.21"
+	}
+}

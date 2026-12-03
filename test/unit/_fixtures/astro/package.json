@@ -7,6 +7,7 @@
 		"build": "astro build"
 	},
 	"dependencies": {
+		"@astrojs/preact": "^4.1.0",
 		"@astrojs/react": "^4.4.0",
 		"@astrojs/svelte": "^7.0.0",
 		"@astrojs/vue": "^5.0.0",
@@ -14,6 +15,7 @@
 		"@types/react": "^19.2.17",
 		"@types/react-dom": "^19.2.3",
 		"astro": "^5.13.8",
+		"preact": "^10.29.0",
 		"react": "^19.1.1",
 		"react-dom": "^19.1.1",
 		"svelte": "^5.0.0",

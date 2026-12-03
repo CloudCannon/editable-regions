@@ -1,3 +1,4 @@
+import preact from "@astrojs/preact";
 import react from "@astrojs/react";
 import svelte from "@astrojs/svelte";
 import vue from "@astrojs/vue";
@@ -10,7 +11,13 @@ import { defineConfig, envField } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://example.com",
-	integrations: [editableRegions(), react(), svelte(), vue()],
+	integrations: [
+		editableRegions(),
+		react({ include: ["**/react-*.jsx"] }),
+		preact({ include: ["**/preact-*.jsx"] }),
+		svelte(),
+		vue(),
+	],
 	i18n: {
 		defaultLocale: "en",
 		locales: ["en", "es", "fr"],
@@ -35,6 +42,12 @@ export default defineConfig({
 		},
 	},
 	vite: {
+		resolve: {
+			// The package under test is linked from the repo root, which has its own
+			// Preact install. Force the fixture's copies so the renderer and the
+			// fixture components share one Preact runtime.
+			dedupe: ["preact", "@astrojs/preact"],
+		},
 		build: {
 			minify: false,
 			rollupOptions: {

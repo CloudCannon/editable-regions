@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the nested slotted Preact component matches the snapshot 1`] = `"<div class="preact-slot-parent"><h2>Nested Preact Slots</h2><div class="preact-slot-child"><astro-slot> <p class="slotted">Slot passed through Preact</p>  </astro-slot><div class="footer-slot"><astro-slot name="footer"><p class="footer-content">Footer passed through Preact</p></astro-slot></div></div></div>"`;
+
+exports[`the slotted Preact component matches the snapshot 1`] = `"<body><div class="preact-slotted"><h2>Slotted Preact</h2> <p class="slotted">Slotted from Astro</p> </div></body>"`;
