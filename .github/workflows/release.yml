@@ -77,6 +77,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           registry-url: https://npm.pkg.github.com
+      - name: Drop peerDependencies (peerDependenciesMeta unsupported in GitHub Packages)
+        run: npm pkg delete peerDependencies peerDependenciesMeta
       - name: Publish package on GitHub
         run: npm publish --tag ${{ needs.create-github-release.outputs.npm_tag }}
         env:
