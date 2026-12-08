@@ -36,7 +36,7 @@ jobs:
           - windows-latest
           - macos-latest
         hugo-version:
-          - "0.164.0"
+          - "0.168.0"
         include:
           # Keeps the declared module.hugoVersion.min floor honest; one OS suffices.
           - os: ubuntu-latest

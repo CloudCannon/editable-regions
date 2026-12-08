@@ -4,6 +4,6 @@
 [[module.mounts]]
 source = '.'
 target = 'layouts/partials/localmod'
-includeFiles = [
+files = [
   '**/*.hugo.html',
 ]
