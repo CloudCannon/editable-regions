@@ -143,7 +143,7 @@
     "happy-dom": "21.0.4",
     "js-beautify": "2.0.3",
     "liquidjs": "10.31.0",
-    "preact": "11.2.0",
+    "preact": "11.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "slugify": "1.6.9",
@@ -151,7 +151,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "vue": "3.5.47",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.0"
   },
   "dependencies": {
     "@cloudcannon/configuration-types": "0.0.69",
