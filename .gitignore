@@ -13,9 +13,6 @@ _site
 
 # Hugo integration build artifacts
 integrations/hugo/renderer/hugo_renderer.wasm
-integrations/hugo/renderer/.hugo-patch
-integrations/hugo/renderer/.hugo-patch.mod
-integrations/hugo/renderer/.hugo-patch.sum
 integrations/hugo/hugo-module/assets/_cloudcannon/hugo_renderer.wasm.gz
 test/integrations/hugo/public
 test/integrations/hugo/resources
