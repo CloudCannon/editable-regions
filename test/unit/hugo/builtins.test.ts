@@ -1,4 +1,4 @@
-/** Expected values taken from native hugo v0.164.0 (the bundled version). */
+/** Expected values taken from native hugo v0.168.0 (the bundled version). */
 
 import { afterAll, beforeAll, expect, test } from "vitest";
 

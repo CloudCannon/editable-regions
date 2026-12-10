@@ -140,6 +140,10 @@ func (builder *editorSiteBuilder) createSites() error {
 	}
 	builder.Sites = sites
 
+	if err := patchWasmRemoteTransport(sites); err != nil {
+		return fmt.Errorf("failed to patch the wasm remote transport: %w", err)
+	}
+
 	return nil
 }
 
