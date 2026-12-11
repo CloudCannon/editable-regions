@@ -154,7 +154,7 @@
     "vue-tsc": "3.4.1"
   },
   "dependencies": {
-    "@cloudcannon/configuration-types": "0.0.69",
+    "@cloudcannon/configuration-types": "0.0.70",
     "@cloudcannon/visual-editor-api": "0.0.22",
     "esbuild": "0.28.2"
   },
