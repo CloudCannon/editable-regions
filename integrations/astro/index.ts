@@ -113,6 +113,8 @@ export const registerAstroComponent = (
 			);
 		}
 
+		const locals = {};
+
 		// Hand-rolled subset of Astro's SSR internals, which have no public types.
 		const SSRResult = {
 			styles: new Set(),
@@ -184,6 +186,7 @@ export const registerAstroComponent = (
 					props: componentProps,
 					slots: astroSlots,
 					request: new Request(window.location.href),
+					locals,
 				};
 			},
 		};
