@@ -14,15 +14,15 @@ test("renders the locals component", async () => {
 });
 
 test("clears locals between re-renders", async () => {
-	await window.cc_components?.["astro-transitions"]({
+	await window.cc_components?.["astro-locals-outer"]({
 		title: "Hidden 1",
 	});
 
-	await window.cc_components?.["astro-transitions"]({
+	await window.cc_components?.["astro-locals-outer"]({
 		title: "Hidden 2",
 	});
 
-	const el = await window.cc_components?.["astro-transitions"]({
+	const el = await window.cc_components?.["astro-locals-outer"]({
 		title: "Hello from the locals",
 	});
 
