@@ -14,6 +14,7 @@ import AssetsPicture from "./src/components/assets-picture.astro";
 import CollectionList from "./src/components/collection-list.astro";
 import EnvDisplay from "./src/components/env-display.astro";
 import I18nTest from "./src/components/i18n-test.astro";
+import LocalsOuter from "./src/components/locals-outer.astro";
 import MiddlewareTest from "./src/components/middleware-test.astro";
 import PreactCounter from "./src/components/preact-counter.astro";
 import PreactNestedSlots from "./src/components/preact-nested-slots.astro";
@@ -68,6 +69,7 @@ registerAstroComponent("astro-react-slotted", ReactSlotted);
 registerAstroComponent("astro-svelte-static", SvelteStatic);
 registerAstroComponent("astro-svelte-counter", SvelteCounter);
 registerAstroComponent("astro-svelte-slotted", SvelteSlotted);
+registerAstroComponent("astro-locals-outer", LocalsOuter);
 
 declare const ENV_CLIENT: boolean;
 declare const __EDITABLE_REGIONS_ASTRO_COLLECTIONS_MODE__: string;
