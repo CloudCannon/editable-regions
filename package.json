@@ -135,7 +135,7 @@
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@types/js-beautify": "1.14.3",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-vue": "6.1.1",
     "astro": "7.5.1",
