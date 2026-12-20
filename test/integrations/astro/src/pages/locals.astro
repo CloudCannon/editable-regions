@@ -1,0 +1,22 @@
+---
+import LocalsOuter from "../components/locals-outer.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Locals Integration Test</title>
+    <script>
+      import("../../live-editing");
+    </script>
+  </head>
+  <body>
+    <h1>Locals Integration Tests</h1>
+
+    <section>
+      <h2>A component that uses Astro.locals</h2>
+      <LocalsOuter title="Hello from Astro.locals!" />
+    </section>
+  </body>
+</html>
