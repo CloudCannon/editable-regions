@@ -137,8 +137,8 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-vue": "6.1.1",
-    "astro": "7.5.1",
+    "@vitejs/plugin-vue": "6.1.2",
+    "astro": "7.5.2",
     "github-slugger": "2.0.0",
     "happy-dom": "21.0.4",
     "js-beautify": "2.0.3",
@@ -150,8 +150,8 @@
     "svelte": "5.61.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "vue": "3.5.47",
-    "vue-tsc": "3.4.1"
+    "vue": "3.5.48",
+    "vue-tsc": "3.4.3"
   },
   "dependencies": {
     "@cloudcannon/configuration-types": "0.0.70",
