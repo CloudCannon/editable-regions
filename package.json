@@ -127,18 +127,18 @@
   },
   "devDependencies": {
     "@astrojs/preact": "6.1.7",
-    "@astrojs/react": "7.1.10",
+    "@astrojs/react": "7.1.11",
     "@astrojs/svelte": "9.1.7",
     "@astrojs/vue": "7.1.7",
     "@biomejs/biome": "2.6.11",
     "@sindresorhus/slugify": "4.0.1",
-    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@types/js-beautify": "1.14.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-vue": "6.1.2",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "github-slugger": "2.0.0",
     "happy-dom": "21.0.4",
     "js-beautify": "2.0.3",
@@ -154,7 +154,7 @@
     "vue-tsc": "3.4.4"
   },
   "dependencies": {
-    "@cloudcannon/configuration-types": "0.0.70",
+    "@cloudcannon/configuration-types": "0.0.71",
     "@cloudcannon/visual-editor-api": "0.0.22",
     "esbuild": "0.28.2"
   },
