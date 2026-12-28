@@ -130,7 +130,7 @@
     "@astrojs/react": "7.1.11",
     "@astrojs/svelte": "9.1.7",
     "@astrojs/vue": "7.1.7",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@sindresorhus/slugify": "4.0.1",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@types/js-beautify": "1.14.3",
