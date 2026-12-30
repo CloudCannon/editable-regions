@@ -29,6 +29,7 @@ import SvelteStatic from "./src/components/svelte-static.svelte";
 import VueTest from "./src/components/vue-test.astro";
 import VueCounter from "./src/components/vue-counter.vue";
 import VueStatic from "./src/components/vue-static.vue";
+import LocalsOuter from "./src/components/locals-outer.astro";
 
 registerAstroComponent("astro-test", AstroTest);
 registerAstroComponent("slot-test", SlotTest);
@@ -40,6 +41,7 @@ registerAstroComponent("i18n-link", I18nLink);
 registerAstroComponent("actions-button", ActionsButton);
 registerAstroComponent("middleware-info", MiddlewareInfo);
 registerAstroComponent("env-display", EnvDisplay);
+registerAstroComponent("locals-outer", LocalsOuter);
 registerReactComponent("react-test-inner", ReactTestInner);
 registerAstroComponent("preact-test", PreactTest);
 registerPreactComponent("preact-counter", PreactCounter);

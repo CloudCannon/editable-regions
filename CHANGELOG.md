@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.26
+
+- Fixed an issue where `Astro.locals` would be undefined in Astro components in the Visual Editor
+
 ## 0.0.24
 
 - Added support for Preact sites
