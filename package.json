@@ -138,7 +138,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-vue": "6.1.2",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "github-slugger": "2.0.0",
     "happy-dom": "21.0.4",
     "js-beautify": "2.0.3",
